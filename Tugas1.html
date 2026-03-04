@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.7;
+            color: #263238;
+        }
+
+        header {
+            background: #263238;
+            color: #eceff1;
+            padding: 1.2rem 0;
+        }
+
+        nav {
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 {
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #eceff1;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #80deea;
+        }
+
+        section {
+            padding: 3.5rem 3rem;
+        }
+
+        .seksi-gelap {
+            background: #37474f;
+            color: #eceff1;
+        }
+
+        .seksi-tosca {
+            background: #b2dfdb;
+            color: #263238;
+        }
+
+        .seksi-terang {
+            background: #cfd8dc;
+            color: #263238;
+        }
+
+        .seksi-krem {
+            background: #d7ccc8;
+            color: #263238;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .wadah-konten {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .profile img {
+            width: 100%;
+            display: block;
+        }
+
+        .teks-intro p {
+            margin-bottom: 1rem;
+            max-width: 1000px;
+        }
+
+        .wadah-skill {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .box-skill {
+            background: rgba(255,255,255,0.5);
+            padding: 2rem 1rem;
+            border-radius: 4px;
+            transition: transform 0.3s;
+        }
+
+        .box-skill:hover {
+            transform: translateY(-5px);
+        }
+
+        .box-skill img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .box-skill p {
+            font-size: 1.05rem;
+        }
+
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: rgba(255,255,255,0.6);
+        }
+
+        table thead {
+            background: rgba(0,0,0,0.15);
+        }
+
+        table th,
+        table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+        }
+
+        table tbody tr {
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+
+        table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        form {
+            max-width: 900px;
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .field-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field-form.lebar-penuh {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            padding: 0.75rem;
+            border: 1px solid rgba(0,0,0,0.2);
+            border-radius: 3px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: rgba(255,255,255,0.8);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #263238;
+            background: white;
+        }
+
+        .opsi-radio,
+        .opsi-checkbox {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .opsi-radio label,
+        .opsi-checkbox label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .grup-btn {
+            display: flex;
+            gap: 1rem;
+        }
+
+        button {
+            padding: 0.9rem 2.5rem;
+            border: none;
+            border-radius: 3px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button[type="submit"] {
+            background: #263238;
+            color: white;
+        }
+
+        button[type="submit"]:hover {
+            background: #37474f;
+        }
+
+        button[type="reset"] {
+            background: #78909c;
+            color: white;
+        }
+
+        button[type="reset"]:hover {
+            background: #90a4ae;
+        }
+
+        footer {
+            background: #1c1c1c;
+            color: #b0bec5;
+            padding: 2.5rem 3rem;
+        }
+
+        footer p {
+            margin: 0.4rem 0;
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1><b>Web Developer Portfolio</b></h1>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" class="seksi-gelap">
+            <h2><b>Tentang Saya</b></h2>
+            <div class="wadah-konten">
+                <div class="profile">
+                    <img src="assets/Profil.png" alt="Profile Picture">
+                </div>
+                <div class="teks-intro">
+                    <h3><b>Introducing Myself </b></h3>
+                    <p class ="teks-intro">
+                        Saya adalah Lalu Galang Abdullah, mahasiswa Program Studi Teknik Informatika di Universitas Mataram. 
+                        Sejak memasuki dunia perkuliahan, saya mulai tertarik pada bidang pemrograman dan 
+                        pengembangan sistem, terutama dalam membangun aplikasi berbasis web. 
+                    </p>
+                    <p class="teks-intro">
+                        Saat ini, saya memiliki minat yang lebih fokus pada pengembangan web, khususnya di bidang backend development. 
+                        Saya mulai suka ngoding sejak kuliah, terutama bagian backend karena menurut saya menarik bagaimana data diproses dan ditampilkan ke user.
+                        Keahlian  saya mencakup :
+                        <ul style="margin-left: 1.5rem;">
+                            <li> pengembangan front-end dan back-end</li>
+                            <li> pengelolaan database</li>
+                            <li> Implementasi API </li>
+                        </ul>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="seksi-tosca">
+            <h2><b>Keahlian Teknis</b></h2>
+            <p>Teknologi dan bahasa pemrograman yang saya kuasai :</p>
+            <div class="wadah-skill">
+                <div class="box-skill">
+                    <center>
+                    <img src="assets/vanilla.png" alt="Vanilla">
+                    <p><b>Vanilla Stack</b></p>
+                    </center>
+                </div>
+                <div class="box-skill">
+                    <center>
+                    <img src="assets/c++.png" alt="C++">
+                    <p><b>C++</b></p>
+                    </center>
+                </div>
+                <div class="box-skill">
+                    <center>
+                    <img src="assets/php.png" alt="PHP">
+                    <p><b>PHP</b></p>
+                    </center>
+                </div>
+                <div class="box-skill">
+                    <center>
+                    <img src="assets/java.png" alt="Java">
+                    <p><b>Java</b></p>
+                    </center>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="seksi-terang">
+            <h2><b>Pendidikan</b></h2>
+            <table class="education-table">
+                <thead>
+                    <tr>
+                        <th><b>Tahun</b></th>
+                        <th><b>Institusi Pendidikan</b></th>
+                        <th><b>Program Studi</b></th>
+                        <th><b>Status</b></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>2024 - Sekarang</td>
+                        <td>Universitas Mataram</td>
+                        <td>Teknik Informatika</td>
+                        <td>Aktif</td>
+                    </tr>
+                    <tr>
+                        <td>2021 - 2024</td>
+                        <td>MAN 2 Mataram </td>
+                        <td>Ilmu Pengetahuan Alam</td>
+                        <td>Lulus</td>
+                    </tr>
+                    <tr>
+                        <td>2018 - 2021</td>
+                        <td>MTsN 1 Mataram </td>
+                        <td>-</td>
+                        <td>Lulus</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contact" class="seksi-krem">
+            <h2><b>Formulir Kontak</b></h2>
+            <p>Silakan isi formulir berikut untuk menghubungi saya atau berdiskusi tentang proyek:</p>
+            <form action="#" method="post">
+                <div class="field-form">
+                    <label for="fullname"><b>Nama Lengkap:</b></label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Nama Anda" required>
+                </div>
+
+                <div class="field-form">
+                    <label for="email"><b>Alamat Email:</b></label>
+                    <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                </div>
+
+                <div class="field-form">
+                    <label for="phone"><b>Nomor Telepon:</b></label>
+                    <input type="tel" id="phone" name="phone" placeholder="08123456789">
+                </div>
+
+                <div class="field-form">
+                    <label for="birthdate"><b>Tanggal Lahir:</b></label>
+                    <input type="date" id="birthdate" name="birthdate">
+                </div>
+
+                <div class="field-form">
+                    <label for="subject"><b>Topik:</b></label>
+                    <select id="subject" name="subject" required>
+                        <option value="">-- Pilih Topik --</option>
+                        <option value="collaboration">Kolaborasi</option>
+                        <option value="project">Project Baru</option>
+                        <option value="consultation">Konsultasi</option>
+                        <option value="other">Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="field-form">
+                    <label for="budget"><b>Budget (Rupiah):</b></label>
+                    <input type="number" id="budget" name="budget" placeholder="5000000" min="0">
+                </div>
+
+                <div class="field-form lebar-penuh">
+                    <label><b>Tipe Layanan:</b></label>
+                    <div class="opsi-radio">
+                        <label>
+                            <input type="radio" name="service" value="web" checked> Website
+                        </label>
+                        <label>
+                            <input type="radio" name="service" value="mobile"> Mobile App
+                        </label>
+                        <label>
+                            <input type="radio" name="service" value="both"> Keduanya
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field-form lebar-penuh">
+                    <label><b>Kebutuhan Fitur:</b></label>
+                    <div class="opsi-checkbox">
+                        <label>
+                            <input type="checkbox" name="features[]" value="responsive"> Responsive
+                        </label>
+                        <label>
+                            <input type="checkbox" name="features[]" value="cms"> CMS
+                        </label>
+                        <label>
+                            <input type="checkbox" name="features[]" value="ecommerce"> E-commerce
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field-form">
+                    <label for="attachment"><b>Upload File Preferensi:</b></label>
+                    <input type="file" id="attachment" name="attachment" accept=".pdf,.doc,.docx">
+                </div>
+
+                <div class="field-form">
+                    <label for="theme-color"><b>Preferensi Warna:</b></label>
+                    <input type="color" id="theme-color" name="theme-color" value="#263238">
+                </div>
+
+                <div class="field-form lebar-penuh">
+                    <label for="message"><b>Deskripsi Kebutuhan:</b></label>
+                    <textarea id="message" name="message" rows="5" placeholder="Jelaskan detail kebutuhan proyek Anda..." required></textarea>
+                </div>
+
+                <div class="field-form lebar-penuh">
+                    <div class="grup-btn">
+                        <button type="submit"><b>Kirim</b></button>
+                        <button type="reset"><b>Reset Form</b></button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <center>
+        <p>&copy; 2026 Web Developer Portfolio. Tugas Pemrograman Web.</p>
+        <p>Email: f1d02410064@student.unram.ac.id | Phone: +62 123-456-789</p>
+        </center>
+    </footer>
+</body>
+</html>
